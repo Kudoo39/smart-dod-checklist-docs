@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart DoD Checklist for Jira — Setup Guide &amp; Documentation</title>
+    <meta
+      name="description"
+      content="Setup guide, workflow validator configuration, JQL search aliases, and security overview for Smart DoD Checklist for Jira Cloud."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">&#10003;</span>
+          <span>Smart DoD Checklist</span>
+        </a>
+        <nav class="site-nav" aria-label="Documentation">
+          <a href="index.html" aria-current="page">Setup Guide</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="badge">100% Runs on Atlassian &middot; Zero Data Egress</span>
+        <h1>Smart DoD Checklist for Jira</h1>
+        <p>
+          Lightweight Definition of Done checklists, reusable project templates, native Jira
+          Expression workflow gates, and indexed JQL queries &mdash; built exclusively on Atlassian
+          Forge with zero external servers.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Quick-Start Setup Guide</h2>
+        <p>
+          After installing <strong>Smart DoD Checklist for Jira</strong> from the Atlassian
+          Marketplace, teams can start enforcing Definition of Done standards in under two minutes.
+        </p>
+
+        <ol class="step-list">
+          <li class="step-item">
+            <h3><span class="step-num">1</span> Apply a Checklist on Any Jira Work Item</h3>
+            <p>
+              Open any Jira issue or work item and click the <strong>Smart DoD Checklist</strong>
+              panel button in the issue view.
+            </p>
+            <ul>
+              <li>
+                On a brand-new issue with no items yet, click <strong>Apply Default DoD</strong> to
+                insert a starter 4-item checklist (3 required, 1 optional), or apply your project&rsquo;s
+                default template in one click.
+              </li>
+              <li>
+                Use the template selector to apply any saved project template in
+                <strong>Append</strong> mode (deduplicates matching items) or
+                <strong>Replace</strong> mode (with confirmation).
+              </li>
+              <li>
+                Check off items directly for instant optimistic UI updates. Add custom items, mark
+                items as <strong>Required</strong> or <strong>Optional</strong>, edit text,
+                reorder items (Up/Down), or delete items.
+              </li>
+              <li>
+                Each issue tracks up to 50 checklist items (200 characters per item) and displays a
+                live progress bar and <strong>Ready for Done</strong> / remaining required badge.
+              </li>
+            </ul>
+          </li>
+
+          <li class="step-item">
+            <h3><span class="step-num">2</span> Manage Reusable Project Templates</h3>
+            <p>
+              Open <strong>Project Settings (Space Settings) &rarr; Apps &rarr; Smart DoD Templates</strong>.
+            </p>
+            <ul>
+              <li>
+                Click <strong>Load starter templates</strong> to seed ready-to-use
+                <em>Standard Definition of Done</em> (automatically set as default) and
+                <em>Bug Fix DoD</em> templates in one click.
+              </li>
+              <li>
+                Create custom templates (up to 25 per project), define required vs. optional items,
+                edit or reorder items, and choose a project <strong>Default</strong> template.
+              </li>
+              <li>
+                <strong>Permissions:</strong> Any user who can browse the project can view saved
+                templates. Creating, editing, deleting, or setting a default template requires
+                either Jira <strong>Project Administrator</strong> (<code>ADMINISTER_PROJECTS</code>)
+                or global <strong>Jira Administrator</strong> (<code>ADMINISTER</code>) permission.
+              </li>
+            </ul>
+          </li>
+
+          <li class="step-item">
+            <h3><span class="step-num">3</span> Enforce Transitions with the Workflow Validator</h3>
+            <p>
+              Block work items from transitioning to <em>Done</em> whenever required Definition of
+              Done items remain unchecked.
+            </p>
+            <ol>
+              <li>Go to <strong>Project Settings &rarr; Workflows</strong> and edit your workflow.</li>
+              <li>Select the transition into <em>Done</em> (or any target status).</li>
+              <li>Open <strong>Validators &rarr; Add validator</strong>.</li>
+              <li>
+                Choose <strong>Smart DoD Required Checklist Gate</strong> and save/publish the
+                workflow.
+              </li>
+            </ol>
+            <div class="callout callout-success">
+              <strong>Zero-Invocation Performance:</strong> The validator executes natively inside
+              Jira using a Jira Expression against the synced
+              <code>smart-dod-checklist-summary</code> issue property. It runs in
+              <strong>0 Forge function invocations per transition</strong> and supports both
+              <strong>company-managed</strong> and <strong>team-managed</strong> projects.
+            </div>
+            <p>
+              If Jira ever fails to update the summary property during a transient error, a warning
+              banner appears with a <strong>Resync gate</strong> button to re-sync immediately.
+            </p>
+          </li>
+
+          <li class="step-item">
+            <h3><span class="step-num">4</span> Filter Work Items with Native JQL Search Aliases</h3>
+            <p>
+              Every checklist update automatically indexes three numeric fields on the Jira issue
+              entity property whenever counts change:
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>JQL Alias</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>dodUncompletedRequired</code></td>
+                    <td>Number</td>
+                    <td>Count of required checklist items not yet checked.</td>
+                  </tr>
+                  <tr>
+                    <td><code>dodCompletedCount</code></td>
+                    <td>Number</td>
+                    <td>Total count of checked checklist items (required and optional).</td>
+                  </tr>
+                  <tr>
+                    <td><code>dodTotalCount</code></td>
+                    <td>Number</td>
+                    <td>Total number of checklist items on the work item.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>Example JQL queries:</strong></p>
+            <pre><code># Find work items still blocked by unchecked required DoD items
+dodUncompletedRequired &gt; 0
+
+# Find work items that have a checklist and are Ready for Done
+dodTotalCount &gt; 0 AND dodUncompletedRequired = 0
+
+# Find work items with at least one completed checklist item
+dodCompletedCount &gt; 0</code></pre>
+          </li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Architecture &amp; Least-Privilege Security</h2>
+        <div class="grid-2">
+          <div>
+            <h3>100% Forge Hosted</h3>
+            <p>
+              Built entirely with Atlassian Forge UI Kit (<code>@forge/react</code>), Forge
+              Key-Value Storage (<code>@forge/kvs</code>), and Jira Issue Entity Properties. No
+              external databases, remote servers, or third-party trackers are used.
+            </p>
+          </div>
+          <div>
+            <h3>Minimal OAuth Scopes</h3>
+            <ul>
+              <li><code>read:jira-work</code> &mdash; verify user permissions via <code>api.asUser()</code>.</li>
+              <li><code>write:jira-work</code> &mdash; sync the numeric summary property to Jira issues.</li>
+              <li><code>storage:app</code> &mdash; persist checklists and templates in Atlassian Forge KVS.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="meta">
+          Read our full <a href="privacy.html">Privacy Policy</a> for data residency, zero egress,
+          and GDPR details.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 Smart DoD Checklist for Jira. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="index.html">Setup Guide</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

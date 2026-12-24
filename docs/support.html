@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support — Smart DoD Checklist for Jira</title>
+    <meta
+      name="description"
+      content="Customer support, SLA targets, security reporting, and troubleshooting FAQ for Smart DoD Checklist for Jira Cloud."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">&#10003;</span>
+          <span>Smart DoD Checklist</span>
+        </a>
+        <nav class="site-nav" aria-label="Documentation">
+          <a href="index.html">Setup Guide</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html" aria-current="page">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Support &amp; Troubleshooting</h1>
+        <p>
+          Get help setting up Smart DoD Checklist, configuring Jira workflow gates, or reporting an
+          issue.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Contact Channels</h2>
+        <div class="grid-2">
+          <div>
+            <h3>General &amp; Technical Support</h3>
+            <p>
+              Email:
+              <a href="mailto:duykhang3902@gmail.com">duykhang3902@gmail.com</a><br />
+              Service Desk / Issue Tracker:
+              <a href="https://github.com/Kudoo39/smart-dod-checklist-docs/issues">https://github.com/Kudoo39/smart-dod-checklist-docs/issues</a>
+            </p>
+          </div>
+          <div>
+            <h3>Security Disclosures</h3>
+            <p>
+              Please report potential security vulnerabilities privately to:<br />
+              <a href="mailto:duykhang3902@gmail.com">duykhang3902@gmail.com</a>
+            </p>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Support Hours &amp; Target SLA:</strong> Monday&ndash;Friday, 09:00&ndash;17:00
+          UTC (excluding public holidays). We aim to respond to all standard requests within
+          <strong>1 business day</strong> and critical production blockers within
+          <strong>4 business hours</strong>.
+        </div>
+        <p>
+          When opening a ticket, please include your Jira Cloud site type (company-managed or
+          team-managed), steps to reproduce, and any error message shown inside the panel (no
+          sensitive issue content required).
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Troubleshooting FAQ</h2>
+
+        <h3>Why does a transition to Done succeed even with unchecked required items?</h3>
+        <ul>
+          <li>
+            Confirm the <strong>Smart DoD Required Checklist Gate</strong> validator is added to
+            the exact workflow transition leading into <em>Done</em>, and that the workflow draft
+            has been <strong>published</strong>.
+          </li>
+          <li>
+            Open the work item&rsquo;s Smart DoD Checklist panel and click
+            <strong>Resync gate</strong> to refresh the
+            <code>smart-dod-checklist-summary</code> issue property.
+          </li>
+          <li>
+            Note: Issues with <em>no checklist items added yet</em> intentionally allow
+            transitions by default so unrelated workflows are never unexpectedly blocked.
+          </li>
+        </ul>
+
+        <h3>Why do I see &ldquo;Project Administrator access required&rdquo; in Smart DoD Templates?</h3>
+        <p>
+          Viewing saved project templates is available to all users who can browse the project.
+          Creating, editing, deleting, or setting a default template requires either the project&rsquo;s
+          <strong>Administrator</strong> role (<code>ADMINISTER_PROJECTS</code>) or global
+          <strong>Jira Administrator</strong> permission (<code>ADMINISTER</code>). On
+          team-managed projects, verify your account is listed under
+          <strong>Project Settings &rarr; Access</strong>.
+        </p>
+
+        <h3>Why does my JQL query <code>dodUncompletedRequired &gt; 0</code> return no issues?</h3>
+        <ul>
+          <li>
+            Only issues with a synced checklist summary property appear in
+            <code>dodUncompletedRequired</code> searches. Make sure the issue has at least one
+            required unchecked item, or click <strong>Resync gate</strong> on the issue panel.
+          </li>
+          <li>
+            Check that Jira&rsquo;s issue search syntax uses the exact alias spelling:
+            <code>dodUncompletedRequired &gt; 0</code>, <code>dodCompletedCount &gt; 0</code>, or
+            <code>dodTotalCount &gt; 0</code>.
+          </li>
+        </ul>
+
+        <h3>Why does the panel say &ldquo;License required&rdquo;?</h3>
+        <p>
+          Paid Marketplace installations require an active subscription or evaluation trial. Ask
+          your Jira Administrator to verify your subscription status under
+          <strong>Apps &rarr; Manage apps</strong>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 Smart DoD Checklist for Jira. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="index.html">Setup Guide</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

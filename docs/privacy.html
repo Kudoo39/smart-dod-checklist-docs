@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Smart DoD Checklist for Jira</title>
+    <meta
+      name="description"
+      content="Privacy Policy and Data Security overview for Smart DoD Checklist for Jira Cloud — 100% Runs on Atlassian with zero external data egress."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">&#10003;</span>
+          <span>Smart DoD Checklist</span>
+        </a>
+        <nav class="site-nav" aria-label="Documentation">
+          <a href="index.html">Setup Guide</a>
+          <a href="privacy.html" aria-current="page">Privacy Policy</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <span class="badge">Runs on Atlassian &middot; Zero External Data Egress</span>
+        <h1>Privacy Policy</h1>
+        <p>
+          Smart DoD Checklist for Jira is built 100% on Atlassian Forge. Your checklist data never
+          leaves Atlassian&rsquo;s cloud infrastructure.
+        </p>
+        <p class="meta">Last updated: December 24, 2026</p>
+      </section>
+
+      <section class="card">
+        <h2>1. Zero External Data Egress &amp; Hosting</h2>
+        <p>
+          Smart DoD Checklist for Jira operates exclusively on the <strong>Atlassian Forge</strong>
+          platform and is designed to meet Atlassian&rsquo;s <em>Runs on Atlassian</em> standards:
+        </p>
+        <ul>
+          <li>No external servers, remote backends, or third-party databases.</li>
+          <li>No <code>permissions.external</code>, <code>remotes</code>, Connect modules, or web triggers declared in the app manifest.</li>
+          <li>No third-party analytics, advertising SDKs, crash-reporting beacons, or telemetry services.</li>
+          <li>No non-Atlassian sub-processors receive, store, or process your Jira data.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2. Data We Store &amp; Where It Lives</h2>
+        <p>
+          All data created by Smart DoD Checklist for Jira is stored strictly within your Jira
+          Cloud tenant&rsquo;s Atlassian-hosted storage:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data Type</th>
+                <th>Storage Location</th>
+                <th>Contents</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Issue checklists</td>
+                <td>Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>)</td>
+                <td>Keyed by numeric Jira issue ID (<code>dod:issue:&lt;id&gt;</code>). Contains item IDs, checklist item text, checked/required flags, and timestamps.</td>
+              </tr>
+              <tr>
+                <td>Project templates</td>
+                <td>Atlassian Forge Key-Value Storage (<code>@forge/kvs</code>)</td>
+                <td>Keyed by numeric Jira project ID (<code>dod:project:&lt;id&gt;</code>). Contains template IDs, names, descriptions, item text, required flags, default template ID, and timestamps.</td>
+              </tr>
+              <tr>
+                <td>Workflow gate summary</td>
+                <td>Jira Issue Entity Properties (<code>smart-dod-checklist-summary</code>)</td>
+                <td>Compact, PII-free numeric counts only: <code>totalCount</code>, <code>completedCount</code>, <code>requiredCount</code>, <code>uncompletedRequiredCount</code>, and <code>updatedAt</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Data Residency:</strong> Because all storage is provided natively by Atlassian
+          Forge KVS and Jira Entity Properties, your app data automatically inherits your Jira Cloud
+          site&rsquo;s Atlassian data residency region.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>3. Minimal Permissions &amp; Access Control</h2>
+        <p>
+          The app requests only the minimum OAuth scopes necessary to function:
+        </p>
+        <ul>
+          <li><code>read:jira-work</code> &mdash; verify the current user&rsquo;s Jira permissions (<code>BROWSE_PROJECTS</code>, <code>EDIT_ISSUES</code>, <code>ADMINISTER_PROJECTS</code>, <code>ADMINISTER</code>).</li>
+          <li><code>write:jira-work</code> &mdash; write the compact numeric summary property to Jira issues for workflow validation and JQL indexing.</li>
+          <li><code>storage:app</code> &mdash; read and write checklist and template records in Forge KVS.</li>
+        </ul>
+        <p>
+          Every Jira REST API request runs under the signed-in user&rsquo;s context via
+          <code>api.asUser()</code> &mdash; the app never uses <code>asApp()</code> privilege
+          escalation to bypass Jira permissions. All user-provided inputs are validated, stripped of
+          control characters, and bounded in length and count.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>4. Logging &amp; Personal Data</h2>
+        <ul>
+          <li>The app does <strong>not</strong> collect user email addresses, names, passwords, IP addresses, or browsing history.</li>
+          <li>Error logs generated inside Atlassian Forge contain diagnostic codes and error metadata only &mdash; never checklist text, issue titles, or personal user data.</li>
+          <li>No cookies, local storage tracking identifiers, or cross-site tracking mechanisms are used.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. Data Retention, Deletion &amp; Compliance</h2>
+        <p>
+          Checklist and template records remain in your Atlassian-hosted Forge storage for as long
+          as the app is installed and you choose to keep them. You may delete individual checklist
+          items or project templates at any time within Jira.
+        </p>
+        <p>
+          Uninstalling the app immediately revokes all app permissions and removes its modules from
+          your Jira Cloud site. Storage lifecycle and deletion following uninstallation are managed
+          by Atlassian in accordance with Atlassian&rsquo;s Forge data retention policies.
+        </p>
+        <p>
+          Because we do not receive or transmit customer data outside Atlassian&rsquo;s platform,
+          data subject access, export, correction, and erasure requests (including under GDPR and
+          CCPA) are handled directly within your Jira Cloud instance.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>6. Changes &amp; Contact</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect app enhancements or legal
+          requirements. The updated version will always be published at this URL with a revised
+          &ldquo;Last updated&rdquo; date.
+        </p>
+        <p>
+          If you have any questions about privacy or security, please contact us at
+          <a href="mailto:duykhang3902@gmail.com">duykhang3902@gmail.com</a> or visit our
+          <a href="support.html">Support page</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>&copy; 2026 Smart DoD Checklist for Jira. All rights reserved.</span>
+        <div class="footer-links">
+          <a href="index.html">Setup Guide</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="eula.html">EULA</a>
+          <a href="support.html">Support</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
